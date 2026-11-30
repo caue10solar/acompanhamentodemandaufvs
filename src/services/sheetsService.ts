@@ -27,15 +27,14 @@ export interface DadosCompletosSheets {
   ultimaAtualizacao?: string;
 }
 
-// Normaliza nomes para cruzar perfeitamente (ex: "Iraí de Minas I" == "Irai de Minas I", "Salto de Pirapora - UFV 4" == "Salto de Pirapora (UFV 4)")
 export function normalizarChaveUsina(name: string): string {
   return name
-    .replace(/^Solar Field\s+/i, '')   // Remove "Solar Field " do início
-    .replace(/:\s*Active Power$/i, '') // Remove ": Active Power" do final
+    .replace(/^Solar Field\s+/i, '')
+    .replace(/:\s*Active Power$/i, '')
     .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')   // Remove acentos (ex: Iraí -> Irai)
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
-    .replace(/[^a-z0-9]/g, '');        // Remove espaços, traços e parênteses para bater exato
+    .replace(/[^a-z0-9]/g, '');
 }
 
 function parseNumeroPlanilha(valStr: string | undefined): number {
@@ -46,7 +45,6 @@ function parseNumeroPlanilha(valStr: string | undefined): number {
   } else if (limpo.includes(',')) {
     limpo = limpo.replace(',', '.');
   } else if (/^\d{1,3}(\.\d{3})+$/.test(limpo)) {
-    // Remove ponto de milhar (ex: "1.080" -> "1080")
     limpo = limpo.replace(/\./g, '');
   }
   return parseFloat(limpo) || 0;
@@ -183,7 +181,7 @@ export async function carregarTodosOsAnosDinamicos(spreadsheetId = SPREADSHEET_I
   return res.anos;
 }
 
-const CACHE_KEY = 'cache_demanda_usinas_v3';
+const CACHE_KEY = 'cache_demanda_usinas_v4';
 
 export function limparCacheSheets() {
   try {
@@ -197,29 +195,28 @@ export async function carregarDadosCompletosSheets(
   spreadsheetId = SPREADSHEET_ID,
   forcarAtualizacao = false
 ): Promise<DadosCompletosSheets> {
-  // 1. Se não for atualização forçada, tenta devolver o cache em menos de 50ms
   if (!forcarAtualizacao) {
     try {
       const salvo = localStorage.getItem(CACHE_KEY);
       if (salvo) {
         const parsed = JSON.parse(salvo);
-        // Cache válido por 15 minutos (900.000 ms)
         if (parsed && parsed.timestamp && Date.now() - parsed.timestamp < 900000 && parsed.dados?.anos?.length > 0) {
           return parsed.dados;
         }
       }
     } catch (e) {
-      // Se falhar leitura do cache, segue para busca online
+      // Segue para busca online
     }
   }
 
   const nomeAba = encodeURIComponent(NOME_ABA_DADOS_BRUTOS);
-  // Inclui a coluna G para capturar a célula G1 ("Última atualização: DD/MM/AAAA às HH:mm")
-  const tq = encodeURIComponent('SELECT A, B, C, D, G WHERE B IS NOT NULL');
+  const tq = encodeURIComponent('SELECT A, B, C, D WHERE B IS NOT NULL');
   const url = `https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?tqx=out:csv&sheet=${nomeAba}&tq=${tq}&t=${Date.now()}`;
+  const urlG1 = `https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?tqx=out:csv&sheet=${nomeAba}&range=G1&t=${Date.now()}`;
 
-  const [resColeta, cadastro] = await Promise.all([
+  const [resColeta, resG1, cadastro] = await Promise.all([
     fetch(url),
+    fetch(urlG1).catch(() => null),
     carregarCadastroDemandas(spreadsheetId),
   ]);
 
@@ -231,11 +228,25 @@ export async function carregarDadosCompletosSheets(
   const rows = parseCsvLinhas(csvText);
   if (rows.length < 2) return { anos: [], cadastro };
 
-  // Captura o carimbo de atualização da célula G1 (índice 4 da linha 0 do cabeçalho)
-  const ultimaAtualizacao = rows[0] && rows[0][4] ? rows[0][4].trim() : '';
+  let ultimaAtualizacao = '';
+  if (resG1 && resG1.ok) {
+    try {
+      const csvG1 = await resG1.text();
+      if (!csvG1.includes('<!DOCTYPE html>')) {
+        const linhasG1 = parseCsvLinhas(csvG1);
+        if (linhasG1[0] && linhasG1[0][0]) {
+          ultimaAtualizacao = linhasG1[0][0].trim();
+        }
+      }
+    } catch (e) {
+      // Usa plano B abaixo
+    }
+  }
 
   const mesesNomes = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
   const agrupamentoPorAno = new Map<number, Map<string, UsinaDemandaItem>>();
+  let maiorTimestampStr = '';
+  let maiorTimestampValor = 0;
 
   for (let i = 1; i < rows.length; i++) {
     const r = rows[i];
@@ -264,6 +275,16 @@ export async function carregarDadosCompletosSheets(
         const dataRealD = parseDataSegura(partes[0]);
         diaFinal = dataRealD ? dataRealD.dia : partes[0];
         horaFinal = partes[1] || '--:--';
+
+        if (dataRealD) {
+          const [hh, mm] = horaFinal.split(':').map((n) => parseInt(n, 10) || 0);
+          const [dd, mo, yyyy] = diaFinal.split('/').map((n) => parseInt(n, 10) || 0);
+          const ts = new Date(yyyy, mo - 1, dd, hh, mm).getTime();
+          if (ts > maiorTimestampValor) {
+            maiorTimestampValor = ts;
+            maiorTimestampStr = `${diaFinal} às ${horaFinal}`;
+          }
+        }
       } else if (colD.includes(':')) {
         diaFinal = diaColA;
         horaFinal = colD;
@@ -295,6 +316,10 @@ export async function carregarDadosCompletosSheets(
     }
   }
 
+  if (!ultimaAtualizacao && maiorTimestampStr) {
+    ultimaAtualizacao = `Última medição: ${maiorTimestampStr}`;
+  }
+
   const anos: DemandaAnoData[] = [];
   agrupamentoPorAno.forEach((usinasMap, ano) => {
     anos.push({
@@ -309,7 +334,6 @@ export async function carregarDadosCompletosSheets(
     ultimaAtualizacao,
   };
 
-  // Salva o resultado no navegador para próximas aberturas instantâneas
   try {
     localStorage.setItem(
       CACHE_KEY,
