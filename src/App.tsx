@@ -323,7 +323,16 @@ export default function App() {
           onTabChange={(tab) => setActiveTab(tab)}
         />
 
-        <main className="flex-1 max-w-7xl w-full mx-auto px-4 lg:px-8 py-6 space-y-6">
+<main className="flex-1 max-w-7xl w-full mx-auto px-4 lg:px-8 py-6 space-y-6">
+        {ultimaAtualizacao && (
+          <div className="flex justify-end">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium">
+              <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+              {ultimaAtualizacao}
+            </span>
+          </div>
+        )}
+
           <DataSourceToolbar
             sheetResult={sheetResult}
             isLoading={isLoading}
