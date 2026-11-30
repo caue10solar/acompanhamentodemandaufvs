@@ -22,7 +22,7 @@ import { MonthlyDetailTable } from './components/MonthlyDetailTable';
 import { AllPlantsRankingTable } from './components/AllPlantsRankingTable';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { AlertCircle, CheckCircle2, RefreshCw } from 'lucide-react';
-import { carregarDadosCompletosSheets, normalizarChaveUsina } from './services/sheetsService';
+import { carregarDadosCompletosSheets, normalizarChaveUsina } from './services/sheetService';
 
 export default function App() {
   const [sheetResult, setSheetResult] = useState<SheetParseResult | null>(null);
