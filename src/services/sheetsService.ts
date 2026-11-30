@@ -24,6 +24,7 @@ export interface DemandaAnoData {
 export interface DadosCompletosSheets {
   anos: DemandaAnoData[];
   cadastro: { [chaveNormalizada: string]: UsinaCadastroInfo };
+  ultimaAtualizacao?: string;
 }
 
 // Normaliza nomes para cruzar perfeitamente (ex: "Iraí de Minas I" == "Irai de Minas I", "Salto de Pirapora - UFV 4" == "Salto de Pirapora (UFV 4)")
@@ -177,12 +178,12 @@ async function carregarCadastroDemandas(spreadsheetId: string): Promise<{ [chave
   return mapa;
 }
 
-
 export async function carregarTodosOsAnosDinamicos(spreadsheetId = SPREADSHEET_ID): Promise<DemandaAnoData[]> {
   const res = await carregarDadosCompletosSheets(spreadsheetId);
   return res.anos;
 }
-const CACHE_KEY = 'cache_demanda_usinas_v2';
+
+const CACHE_KEY = 'cache_demanda_usinas_v3';
 
 export function limparCacheSheets() {
   try {
@@ -213,9 +214,9 @@ export async function carregarDadosCompletosSheets(
   }
 
   const nomeAba = encodeURIComponent(NOME_ABA_DADOS_BRUTOS);
-  // Filtra linhas vazias direto no Google Sheets (WHERE B IS NOT NULL) para reduzir o tamanho do download
-  const tq = encodeURIComponent('SELECT A, B, C, D WHERE B IS NOT NULL');
-const url = `https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?tqx=out:csv&sheet=${nomeAba}&tq=${tq}&t=${Date.now()}`;
+  // Inclui a coluna G para capturar a célula G1 ("Última atualização: DD/MM/AAAA às HH:mm")
+  const tq = encodeURIComponent('SELECT A, B, C, D, G WHERE B IS NOT NULL');
+  const url = `https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?tqx=out:csv&sheet=${nomeAba}&tq=${tq}&t=${Date.now()}`;
 
   const [resColeta, cadastro] = await Promise.all([
     fetch(url),
@@ -229,6 +230,9 @@ const url = `https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?tqx
 
   const rows = parseCsvLinhas(csvText);
   if (rows.length < 2) return { anos: [], cadastro };
+
+  // Captura o carimbo de atualização da célula G1 (índice 4 da linha 0 do cabeçalho)
+  const ultimaAtualizacao = rows[0] && rows[0][4] ? rows[0][4].trim() : '';
 
   const mesesNomes = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
   const agrupamentoPorAno = new Map<number, Map<string, UsinaDemandaItem>>();
@@ -302,6 +306,7 @@ const url = `https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?tqx
   const resultadoFinal: DadosCompletosSheets = {
     anos: anos.sort((a, b) => b.ano - a.ano),
     cadastro,
+    ultimaAtualizacao,
   };
 
   // Salva o resultado no navegador para próximas aberturas instantâneas

@@ -28,6 +28,7 @@ export default function App() {
   const [sheetResult, setSheetResult] = useState<SheetParseResult | null>(null);
   const [selectedUsinaId, setSelectedUsinaId] = useState<string>('');
   const [currentUrl, setCurrentUrl] = useState<string>('Conectando ao Google Sheets...');
+  const [ultimaAtualizacao, setUltimaAtualizacao] = useState<string>('');
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -50,8 +51,15 @@ export default function App() {
     setError(null);
 
     try {
-      // 1. Busca os dados da coleta + cadastro (Colunas A, B e C da aba "Informações de demanda")
-      const { anos: dadosDinamicos, cadastro } = await carregarDadosCompletosSheets(undefined, forcarAtualizacao);
+      // 1. Busca os dados da coleta + cadastro (Colunas A, B e C da aba "Informações de demanda") + célula G1
+      const { anos: dadosDinamicos, cadastro, ultimaAtualizacao: carimboG1 } = await carregarDadosCompletosSheets(
+        undefined,
+        forcarAtualizacao
+      );
+
+      if (carimboG1) {
+        setUltimaAtualizacao(carimboG1);
+      }
 
       if (!dadosDinamicos || dadosDinamicos.length === 0) {
         throw new Error('Não foi possível carregar os dados da planilha Google Sheets.');
@@ -344,6 +352,7 @@ export default function App() {
                 setSelectedUsinaId(id);
                 showToast('Usina selecionada para foco no gráfico.');
               }}
+              ultimaAtualizacao={ultimaAtualizacao}
             />
           )}
 

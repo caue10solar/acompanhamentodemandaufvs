@@ -10,8 +10,7 @@ import {
   X,
   Filter,
   CheckCircle2,
-  TrendingUp,
-  ExternalLink,
+  Clock,
 } from 'lucide-react';
 import { formatKw } from '../utils/demandParser';
 
@@ -27,6 +26,7 @@ interface PeriodSelectorProps {
   overDemandItems?: OverDemandReportItem[];
   selectedUsinaId?: string;
   onSelectUsina?: (usinaId: string) => void;
+  ultimaAtualizacao?: string;
 }
 
 export const PeriodSelector: React.FC<PeriodSelectorProps> = ({
@@ -41,6 +41,7 @@ export const PeriodSelector: React.FC<PeriodSelectorProps> = ({
   overDemandItems = [],
   selectedUsinaId,
   onSelectUsina,
+  ultimaAtualizacao,
 }) => {
   const currentOption =
     periodOptions.find((p) => p.monthIndex === selectedMonthIndex && p.year === selectedYear) ||
@@ -83,13 +84,19 @@ export const PeriodSelector: React.FC<PeriodSelectorProps> = ({
             <Calendar className="w-5 h-5" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
               <span className="text-xs font-bold text-slate-800 uppercase tracking-wider">
                 Período de Análise
               </span>
               <span className="text-[11px] font-medium text-slate-500">
                 (Mês e Ano dos Dados)
               </span>
+              {ultimaAtualizacao && (
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-semibold text-emerald-800">
+                  <Clock className="w-3 h-3 text-emerald-600 shrink-0" />
+                  <span>{ultimaAtualizacao}</span>
+                </span>
+              )}
             </div>
 
             {/* Quick dropdown with prev/next buttons and year toggle */}
@@ -256,9 +263,7 @@ export const PeriodSelector: React.FC<PeriodSelectorProps> = ({
         )}
       </div>
 
-      {/* DYNAMIC FOCUSED SECTION DIRECTLY BELOW THE MONTH:
-          "Ao clicar nas usinas que ultrapassaram a demanda contratada, exiba apenas as usinas selecionadas
-          em uma linha/seção logo abaixo do respectivo mês, facilitando a visualização focada." */}
+      {/* DYNAMIC FOCUSED SECTION DIRECTLY BELOW THE MONTH */}
       {isOver3Active && (
         <div className="mt-3.5 pt-3 border-t border-red-100 bg-red-50/70 rounded-xl p-3.5 border animate-in fade-in slide-in-from-top-1">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
