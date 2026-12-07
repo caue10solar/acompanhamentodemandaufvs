@@ -181,7 +181,7 @@ export const DemandChart: React.FC<DemandChartProps> = ({
             )}
           </div>
           <p className="text-xs text-slate-500 mt-0.5">
-            Comparativo de potência máxima registrada (kW) em relação à demanda contratada e limite regulatório (+3%).
+            Comparativo de potência máxima registrada (kW) em relação à demanda contratada e limite regulatório (+2%).
           </p>
         </div>
 
@@ -226,7 +226,7 @@ export const DemandChart: React.FC<DemandChartProps> = ({
               </div>
               <div className="flex items-center gap-1.5 text-red-700 font-medium">
                 <span className="w-3 h-3 rounded-xs bg-[#DC2626] inline-block" />
-                <span>Ultrapassou Limite (+3%)</span>
+                <span>Ultrapassou Limite (+2%)</span>
               </div>
             </>
           ) : (
@@ -245,7 +245,7 @@ export const DemandChart: React.FC<DemandChartProps> = ({
               </div>
               <div className="flex items-center gap-1.5 text-red-700 font-medium">
                 <span className="w-3 h-3 rounded-xs bg-[#DC2626] inline-block" />
-                <span>Ultrapassou (+3%)</span>
+                <span>Ultrapassou (+2%)</span>
               </div>
             </>
           )}
@@ -256,7 +256,7 @@ export const DemandChart: React.FC<DemandChartProps> = ({
           </div>
           <div className="flex items-center gap-1.5 text-red-600 font-medium">
             <span className="w-4 h-0.5 border-b-2 border-dashed border-red-600 inline-block" />
-            <span>Limite +3% ({formatKw(usina.toleranceLimitKw)})</span>
+            <span>Limite +2% ({formatKw(usina.toleranceLimitKw)})</span>
           </div>
         </div>
 
@@ -333,7 +333,7 @@ export const DemandChart: React.FC<DemandChartProps> = ({
                   strokeWidth={2}
                   strokeDasharray="5 5"
                   label={{
-                    value: `Limite +3%: ${usina.toleranceLimitKw.toLocaleString('pt-BR')} kW`,
+                    value: `Limite +2%: ${usina.toleranceLimitKw.toLocaleString('pt-BR')} kW`,
                     position: 'insideBottomRight',
                     fill: '#DC2626',
                     fontSize: 11,
@@ -408,7 +408,7 @@ export const DemandChart: React.FC<DemandChartProps> = ({
                 strokeWidth={2}
                 strokeDasharray="5 5"
                 label={{
-                  value: `Limite +3%: ${usina.toleranceLimitKw.toLocaleString('pt-BR')} kW`,
+                  value: `Limite +2%: ${usina.toleranceLimitKw.toLocaleString('pt-BR')} kW`,
                   position: 'insideBottomRight',
                   fill: '#DC2626',
                   fontSize: 11,
@@ -468,7 +468,7 @@ export const DemandChart: React.FC<DemandChartProps> = ({
       <div className="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between text-xs text-slate-500">
         <span className="flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full bg-slate-400" />
-          Regra de ultrapassagem: qualquer mês cuja potência supere <strong>{formatKw(usina.toleranceLimitKw)}</strong> (+3% da demanda) destaca a barra em vermelho.
+          Regra de ultrapassagem: qualquer mês cuja potência supere <strong>{formatKw(usina.toleranceLimitKw)}</strong> (+2% da demanda) destaca a barra em vermelho.
         </span>
         <span className="font-mono text-slate-400">
           {viewMode === 'single'
@@ -505,7 +505,7 @@ const CustomTooltip: React.FC<CustomTooltipProps> = ({ active, payload, contract
         </span>
         {data.isExceeded ? (
           <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-red-500/20 text-red-400 border border-red-500/30">
-            ULTRAPASSOU (+3%)
+            ULTRAPASSOU (+2%)
           </span>
         ) : (
           <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
@@ -537,7 +537,7 @@ const CustomTooltip: React.FC<CustomTooltipProps> = ({ active, payload, contract
         </div>
 
         <div className="flex justify-between items-center text-slate-300">
-          <span className="text-slate-400">Limite Tolerância (+3%):</span>
+          <span className="text-slate-400">Limite Tolerância (+2%):</span>
           <span className="font-mono font-medium text-amber-300">{formatKw(tolerance)}</span>
         </div>
 
@@ -622,7 +622,7 @@ const ComparativeTooltip: React.FC<ComparativeTooltipProps> = ({ active, payload
             <span className="font-mono text-slate-300">{formatKw(contracted)}</span>
           </div>
           <div className="flex justify-between text-slate-400">
-            <span>Limite +3%:</span>
+            <span>Limite +2%:</span>
             <span className="font-mono text-amber-300">{formatKw(tolerance)}</span>
           </div>
         </div>
