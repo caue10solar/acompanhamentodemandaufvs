@@ -80,7 +80,7 @@ export function generatePeriodOptions(
 }
 
 /**
- * Filter plants that exceeded the contracted demand +3% margin in the selected period
+ * Filter plants that exceeded the contracted demand +2% margin in the selected period
  */
 export function getOverDemandReport(
   usinas: UsinaMonthlyRecord[],
@@ -95,7 +95,7 @@ export function getOverDemandReport(
     const monthData = u.months.find((p) => p.monthIndex === monthIndex && p.year === year);
     if (!monthData || monthData.powerKw === null) continue;
 
-    // Check if exceeded tolerance limit (+3%)
+    // Check if exceeded tolerance limit (+2%)
     if (monthData.isExceeded && monthData.toleranceLimitKw > 0) {
       const measuredPeakKw = monthData.powerKw;
       const contractedDemandKw = u.contractedDemandKw;
@@ -201,16 +201,16 @@ export function getUnderDemandReport(
 }
 
 /**
- * Export Over-Demand (> 3%) Report to Excel-compatible CSV (BOM, semicolon, comma decimal)
+ * Export Over-Demand (> 2%) Report to Excel-compatible CSV (BOM, semicolon, comma decimal)
  */
 export function exportOverDemandToCsv(items: OverDemandReportItem[], periodLabel: string) {
-  const safeFilename = `relatorio_superacao_demanda_3pct_${periodLabel.toLowerCase().replace(/[^a-z0-9]/g, '_')}.csv`;
+  const safeFilename = `relatorio_superacao_demanda_2pct_${periodLabel.toLowerCase().replace(/[^a-z0-9]/g, '_')}.csv`;
   const header = [
     'Usina',
     'Responsável / Regional',
     'Período',
     'Demanda Contratada (kW)',
-    'Limite +3% (kW)',
+    'Limite +2% (kW)',
     'Pico Medido (kW)',
     'Excesso de Demanda (kW)',
     '% Acima do Limite',
@@ -231,7 +231,7 @@ export function exportOverDemandToCsv(items: OverDemandReportItem[], periodLabel
       item.excessKw.toString().replace('.', ','),
       `${item.excessPercentage.toFixed(1).replace('.', ',')}%`,
       `${item.utilizationPercentage.toFixed(1).replace('.', ',')}%`,
-      '"Superou Limite Regulatório (+3%)"',
+      '"Superou Limite Regulatório (+2%)"',
     ];
     rows.push(row.join(';'));
   }
@@ -294,7 +294,7 @@ export function exportPeriodSummaryToCsv(
     'Responsável / Regional',
     'Período',
     'Demanda Contratada (kW)',
-    'Limite +3% (kW)',
+    'Limite +2% (kW)',
     'Corte 5% (kW)',
     'Pico Medido (kW)',
     'Excesso vs Limite (kW)',
@@ -317,7 +317,7 @@ export function exportPeriodSummaryToCsv(
     if (powerKw === null || powerKw === 0) {
       status = 'Sem Injeção / Offline';
     } else if (powerKw > tolerance) {
-      status = 'Ultrapassou Limite (+3%)';
+      status = 'Ultrapassou Limite (+2%)';
     } else if (powerKw < threshold5) {
       status = 'Subutilização (< 5%)';
     }
