@@ -904,4 +904,8 @@ export function formatKw(val: number | null | undefined, includeUnit = true): st
     return '—';
   }
   const formatted = val.toLocaleString('pt-BR', {
-    minimumFractionDigits: 0
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  });
+  return includeUnit ? `${formatted} kW` : formatted;
+}
