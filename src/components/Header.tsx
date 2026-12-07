@@ -51,7 +51,7 @@ export const Header: React.FC<HeaderProps> = ({
               </span>
             </div>
             <p className="text-xs text-slate-500">
-              Análise de desempenho, controle de tolerância regulatória (+3%) e subutilização (&lt; 5%).
+              Análise de desempenho, controle de tolerância regulatória (+2%) e subutilização (&lt; 5%).
             </p>
           </div>
         </div>
@@ -68,7 +68,7 @@ export const Header: React.FC<HeaderProps> = ({
           {exceededCount > 0 ? (
             <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-red-50 border border-red-200 rounded-lg text-xs text-red-700 font-bold">
               <ShieldAlert className="w-3.5 h-3.5 text-red-600" />
-              <span>{exceededCount} &gt; 3%</span>
+              <span>{exceededCount} &gt; 2%</span>
             </div>
           ) : (
             <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-emerald-50 border border-emerald-200 rounded-lg text-xs text-emerald-700 font-bold">
@@ -125,10 +125,10 @@ export const Header: React.FC<HeaderProps> = ({
               ? 'bg-red-600 text-white shadow-xs'
               : 'text-slate-600 hover:text-red-700 hover:bg-red-50'
           }`}
-          title="Relatório focado de usinas com ultrapassagem superior a 3% da demanda contratada"
+          title="Relatório focado de usinas com ultrapassagem superior a 2% da demanda contratada"
         >
           <AlertTriangle className="w-3.5 h-3.5 text-current" />
-          <span>Ultrapassagem de Demanda +3%</span>
+          <span>Ultrapassagem de Demanda +2%</span>
           {exceededCount > 0 && (
             <span
               className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${
