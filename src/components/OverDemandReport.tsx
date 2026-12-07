@@ -161,7 +161,7 @@ export const OverDemandReport: React.FC<OverDemandReportProps> = ({
       'Responsável / Regional',
       'Período',
       'Demanda Contratada (kW)',
-      'Limite +3% (kW)',
+      'Limite +2% (kW)',
       'Pico Medido (kW)',
       'Excesso (kW)',
       '% Acima do Limite',
@@ -215,14 +215,14 @@ export const OverDemandReport: React.FC<OverDemandReportProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-base font-bold text-white tracking-tight">
-                  Relatório: Ultrapassagem de Demanda +3%
+                  Relatório: Ultrapassagem de Demanda +2%
                 </h2>
                 <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-500/20 text-red-300 border border-red-500/30">
                   {periodLabel}
                 </span>
               </div>
               <p className="text-xs text-slate-300 mt-1 max-w-2xl leading-relaxed">
-                Relatório oficial de usinas que ultrapassaram a tolerância contratual e regulatória de <strong>+3%</strong> sobre a Demanda Contratada. Utilize os filtros e seleções para acompanhamento operacional e exportação de dados.
+                Relatório oficial de usinas que ultrapassaram a tolerância contratual e regulatória de <strong>+2%</strong> sobre a Demanda Contratada. Utilize os filtros e seleções para acompanhamento operacional e exportação de dados.
               </p>
             </div>
           </div>
@@ -318,7 +318,7 @@ export const OverDemandReport: React.FC<OverDemandReportProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1 text-slate-600">
           <div className="bg-white/80 p-2.5 rounded-xl border border-blue-100 space-y-1">
             <strong className="text-slate-900 font-semibold block text-[11px] uppercase tracking-wide">
-              1. Demanda Contratada (kW)
+1. Demanda Contratada (kW)
             </strong>
             <p className="text-[11px] leading-relaxed">
               Valor de potência ativa em quilowatts (kW) contratado formalmente junto à concessionária de energia elétrica no Contrato de Uso do Sistema de Distribuição (CUSD).
@@ -326,18 +326,18 @@ export const OverDemandReport: React.FC<OverDemandReportProps> = ({
           </div>
           <div className="bg-white/80 p-2.5 rounded-xl border border-blue-100 space-y-1">
             <strong className="text-red-700 font-semibold block text-[11px] uppercase tracking-wide">
-              2. Margem de Tolerância (+3%)
+2. Margem de Tolerância (+2%)
             </strong>
             <p className="text-[11px] leading-relaxed">
-              Segundo a Resolução Normativa ANEEL nº 1.000/2021, há uma tolerância regulatória de até +3% acima do contratado (Limite = Contratada × 1,03) sem incidência de penalidade.
+              Segundo a Resolução Normativa ANEEL nº 1.000/2021, há uma tolerância regulatória de até +2% acima do contratado (Limite = Contratada × 1,02) sem incidência de penalidade.
             </p>
           </div>
           <div className="bg-white/80 p-2.5 rounded-xl border border-blue-100 space-y-1">
             <strong className="text-amber-800 font-semibold block text-[11px] uppercase tracking-wide">
-              3. Faturamento por Ultrapassagem
+3. Faturamento por Ultrapassagem
             </strong>
             <p className="text-[11px] leading-relaxed">
-              Quando o Pico Medido supera o Limite de +3%, a parcela em excesso é tarifada como <em>ultrapassagem de demanda</em>, geralmente cobrada em dobro pela distribuidora.
+              Quando o Pico Medido supera o Limite de +2%, a parcela em excesso é tarifada como <em>ultrapassagem de demanda</em>, geralmente cobrada em dobro pela distribuidora.
             </p>
           </div>
         </div>
@@ -396,7 +396,7 @@ export const OverDemandReport: React.FC<OverDemandReportProps> = ({
               <Check className="w-10 h-10 text-emerald-500 mx-auto mb-2" />
               <p className="text-sm font-bold text-slate-700">
                 {reportItems.length === 0
-                  ? `Nenhuma usina ultrapassou a margem de +3% em ${periodLabel}.`
+                  ? `Nenhuma usina ultrapassou a margem de +2% em ${periodLabel}.`
                   : 'Nenhuma usina encontrada com os termos da pesquisa.'}
               </p>
               <p className="text-xs text-slate-500 mt-1">
@@ -438,7 +438,7 @@ export const OverDemandReport: React.FC<OverDemandReportProps> = ({
                       <ArrowUpDown className="w-3.5 h-3.5 text-slate-400" />
                     </div>
                   </th>
-                  <th className="py-3 px-3.5 text-right">Limite +3% (kW)</th>
+                  <th className="py-3 px-3.5 text-right">Limite +2% (kW)</th>
                   <th
                     onClick={() => handleSort('peak')}
                     className="py-3 px-3.5 text-right cursor-pointer hover:bg-slate-200/60 transition-colors"
