@@ -157,7 +157,6 @@ export function detectYearFromContent(text: string, sourceUrl = '', fallback = 2
 }
 
 /**
-/**
  * Split CSV content into rows respecting newlines inside quoted fields
  */
 export function splitCsvRows(text: string): string[] {
@@ -273,8 +272,8 @@ function parseMatrixMonthlyFormat(
     const fallbackDemand = parseContractedDemand(cols[1]);
     const contractedDemand = fixedDemand !== null && fixedDemand > 0 ? fixedDemand : fallbackDemand;
 
-    // Regra 3: Limite Regulatório de +3% deve ser sempre: demandaContratada * 1.03
-    const toleranceLimit = Math.round(contractedDemand * 1.03 * 100) / 100;
+    // Regra 3: Limite Regulatório de +2% deve ser sempre: demandaContratada * 1.02
+    const toleranceLimit = Math.round(contractedDemand * 1.02 * 100) / 100;
     // Limite de Subutilização de 5%: demandaContratada * 0.05
     const threshold5Pct = Math.round(contractedDemand * 0.05 * 100) / 100;
 
@@ -516,7 +515,7 @@ function parseTimeseriesLogFormat(
     // Priority: getDemandaFixa -> then data.contracted
     const fixedDemand = getDemandaFixa(name);
     const contractedDemand = fixedDemand !== null && fixedDemand > 0 ? fixedDemand : data.contracted;
-    const toleranceLimit = Math.round(contractedDemand * 1.03 * 100) / 100;
+    const toleranceLimit = Math.round(contractedDemand * 1.02 * 100) / 100;
 
     const monthPoints: MonthDataPoint[] = [];
     let highestPeak = 0;
@@ -905,8 +904,4 @@ export function formatKw(val: number | null | undefined, includeUnit = true): st
     return '—';
   }
   const formatted = val.toLocaleString('pt-BR', {
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 2,
-  });
-  return includeUnit ? `${formatted} kW` : formatted;
-}
+    minimumFractionDigits: 0
