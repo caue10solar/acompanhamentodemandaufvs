@@ -96,13 +96,13 @@ export const PlantSummaryCards: React.FC<PlantSummaryCardsProps> = ({
         </div>
       </div>
 
-      {/* Card 3: Limite de Tolerância (+3%) */}
+      {/* Card 3: Limite de Tolerância (+2%) */}
       <div className="bg-white border border-slate-200 rounded-xl p-4.5 shadow-xs flex flex-col justify-between">
         <div>
           <div className="flex items-center justify-between text-slate-500 mb-1.5">
-            <span className="text-[11px] font-semibold uppercase tracking-wider">Limite Tolerância (+3%)</span>
+            <span className="text-[11px] font-semibold uppercase tracking-wider">Limite Tolerância (+2%)</span>
             <span className="text-[11px] font-mono font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">
-              +3%
+              +2%
             </span>
           </div>
           <div className="text-2xl font-bold font-mono text-amber-900 tracking-tight">
@@ -110,7 +110,7 @@ export const PlantSummaryCards: React.FC<PlantSummaryCardsProps> = ({
             <span className="text-xs font-sans font-medium text-amber-700 ml-1">kW</span>
           </div>
           <p className="text-xs text-slate-500 mt-1">
-            Calculado automaticamente: Demanda Contratada × 1.03.
+            Calculado automaticamente: Demanda Contratada × 1.02.
           </p>
         </div>
 
