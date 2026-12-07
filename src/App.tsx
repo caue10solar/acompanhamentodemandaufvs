@@ -83,7 +83,7 @@ export default function App() {
 
             // Usa exclusivamente o que está na planilha (Coluna B e Coluna C)
             const contractedDemandKw = infoPlanilha ? infoPlanilha.contractedDemandKw : 1000;
-            const toleranceLimitKw = infoPlanilha ? infoPlanilha.toleranceLimitKw : Number((contractedDemandKw * 1.03).toFixed(2));
+            const toleranceLimitKw = infoPlanilha ? infoPlanilha.toleranceLimitKw : Number((contractedDemandKw * 1.02).toFixed(2));
             const threshold5PctKw = infoPlanilha ? infoPlanilha.threshold5PctKw : Number((contractedDemandKw * 0.05).toFixed(2));
 
             usinasMap.set(nome, {
@@ -286,7 +286,7 @@ export default function App() {
 
     if (filterMode === 'over_3') {
       exportOverDemandToCsv(overDemandItems, periodLabel);
-      showToast(`Exportação de ${overDemandItems.length} usinas acima de +3% concluída em Excel.`);
+      showToast(`Exportação de ${overDemandItems.length} usinas acima de +2% concluída em Excel.`);
     } else if (filterMode === 'under_5') {
       exportUnderDemandToCsv(underDemandItems, periodLabel);
       showToast(`Exportação de ${underDemandItems.length} usinas abaixo de 5% concluída em Excel.`);
@@ -323,13 +323,13 @@ export default function App() {
           onTabChange={(tab) => setActiveTab(tab)}
         />
 
-<main className="flex-1 max-w-7xl w-full mx-auto px-4 lg:px-8 py-6 space-y-6">
-       <div className="flex justify-end">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium">
-            <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-            {ultimaAtualizacao || `Sincronizado em ${new Date().toLocaleDateString('pt-BR')} às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`}
-          </span>
-        </div>
+        <main className="flex-1 max-w-7xl w-full mx-auto px-4 lg:px-8 py-6 space-y-6">
+          <div className="flex justify-end">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium">
+              <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+              {ultimaAtualizacao || `Sincronizado em ${new Date().toLocaleDateString('pt-BR')} às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`}
+            </span>
+          </div>
 
           <DataSourceToolbar
             sheetResult={sheetResult}
@@ -386,7 +386,7 @@ export default function App() {
                 Sincronizando abas do Google Sheets em tempo real...
               </p>
               <p className="text-xs text-slate-400">
-                Calculando demandas contratadas, margem (+3%) e subutilização (&lt; 5%).
+                Calculando demandas contratadas, margem (+2%) e subutilização (&lt; 5%).
               </p>
             </div>
           )}
@@ -447,7 +447,7 @@ export default function App() {
               )}
 
               {activeTab === 'report_over_3' && (
-                <section aria-label="Relatório de Superação Acima de 3%">
+                <section aria-label="Relatório de Superação Acima de 2%">
                   <OverDemandReport
                     reportItems={overDemandItems}
                     periodLabel={currentPeriod?.label || `${selectedMonthIndex}/${selectedYear}`}
@@ -477,7 +477,7 @@ export default function App() {
               Monitor Operacional de Demanda de Usinas · Google Sheets Integrado em Tempo Real
             </span>
             <span className="font-mono text-slate-400">
-              Critérios de Corte: Ultrapassagem &gt; +3% · Subutilização &lt; 5%
+              Critérios de Corte: Ultrapassagem &gt; +2% · Subutilização &lt; 5%
             </span>
           </div>
         </footer>
