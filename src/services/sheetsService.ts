@@ -159,7 +159,7 @@ async function carregarCadastroDemandas(spreadsheetId: string): Promise<{ [chave
       let limite = parseNumeroPlanilha(r[2]);
 
       if (contratada <= 0) continue;
-      if (limite <= 0) limite = Number((contratada * 1.03).toFixed(2));
+      if (limite <= 0) limite = Number((contratada * 1.02).toFixed(2));
 
       const chave = normalizarChaveUsina(usinaNome);
       mapa[chave] = {
@@ -181,7 +181,7 @@ export async function carregarTodosOsAnosDinamicos(spreadsheetId = SPREADSHEET_I
   return res.anos;
 }
 
-const CACHE_KEY = 'cache_demanda_usinas_v4';
+const CACHE_KEY = 'cache_demanda_usinas_v5';
 
 export function limparCacheSheets() {
   try {
